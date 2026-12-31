@@ -1,0 +1,370 @@
+[
+  {
+    "id": 1,
+    "name": "Spotify Premium",
+    "category": "Streaming",
+    "price": 10000,
+    "icon": "🎵",
+    "description": "Música sin anuncios. Consulta modalidad y duración."
+  },
+  {
+    "id": 2,
+    "name": "Paramount+",
+    "category": "Streaming",
+    "price": 8000,
+    "icon": "⛰️",
+    "description": "Entretenimiento y series. Consulta modalidad y duración."
+  },
+  {
+    "id": 3,
+    "name": "Prime Video",
+    "category": "Streaming",
+    "price": 7500,
+    "icon": "▶️",
+    "description": "Películas y series. Consulta modalidad y duración."
+  },
+  {
+    "id": 4,
+    "name": "Canva Pro",
+    "category": "Aplicaciones",
+    "price": 8500,
+    "icon": "🎨",
+    "description": "Diseño y herramientas creativas."
+  },
+  {
+    "id": 5,
+    "name": "IPTV",
+    "category": "Streaming",
+    "price": 9500,
+    "icon": "📺",
+    "description": "Consulta canales, compatibilidad y duración."
+  },
+  {
+    "id": 6,
+    "name": "Disney+ Premium",
+    "category": "Streaming",
+    "price": 8000,
+    "icon": "🏰",
+    "description": "Entretenimiento para toda la familia."
+  },
+  {
+    "id": 7,
+    "name": "Disney+ Premium + ESPN",
+    "category": "Combos",
+    "price": 12500,
+    "icon": "⚽",
+    "description": "Combo de entretenimiento y deportes."
+  },
+  {
+    "id": 8,
+    "name": "Netflix + YouTube Premium",
+    "category": "Combos",
+    "price": 23500,
+    "icon": "🎬",
+    "description": "Combo de streaming y video."
+  },
+  {
+    "id": 9,
+    "name": "YouTube Premium + Spotify",
+    "category": "Combos",
+    "price": 20000,
+    "icon": "🎧",
+    "description": "Combo de video y música."
+  },
+  {
+    "id": 10,
+    "name": "Disney+ + HBO Max + Prime Video",
+    "category": "Combos",
+    "price": 25000,
+    "icon": "✨",
+    "description": "Combo de plataformas de entretenimiento."
+  },
+  {
+    "id": 11,
+    "name": "HBO Max Platinum + Disney+",
+    "category": "Combos",
+    "price": 10000,
+    "icon": "🌌",
+    "description": "Combo de entretenimiento."
+  },
+  {
+    "id": 12,
+    "name": "Netflix",
+    "category": "Streaming",
+    "price": null,
+    "icon": "N",
+    "description": "Consulta planes, duración y disponibilidad."
+  },
+  {
+    "id": 13,
+    "name": "HBO Max",
+    "category": "Streaming",
+    "price": null,
+    "icon": "MAX",
+    "description": "Consulta planes, duración y disponibilidad."
+  },
+  {
+    "id": 14,
+    "name": "Crunchyroll",
+    "category": "Streaming",
+    "price": null,
+    "icon": "🍥",
+    "description": "Anime y entretenimiento."
+  },
+  {
+    "id": 15,
+    "name": "ViX Premium",
+    "category": "Streaming",
+    "price": null,
+    "icon": "📺",
+    "description": "Consulta disponibilidad y duración."
+  },
+  {
+    "id": 16,
+    "name": "Deezer Premium",
+    "category": "Streaming",
+    "price": null,
+    "icon": "🎶",
+    "description": "Música y audio."
+  },
+  {
+    "id": 17,
+    "name": "Twitch",
+    "category": "Streaming",
+    "price": null,
+    "icon": "🎮",
+    "description": "Servicios y opciones disponibles."
+  },
+  {
+    "id": 18,
+    "name": "TikTok",
+    "category": "Aplicaciones",
+    "price": null,
+    "icon": "♪",
+    "description": "Consulta servicios y disponibilidad."
+  },
+  {
+    "id": 19,
+    "name": "CapCut Pro",
+    "category": "Aplicaciones",
+    "price": null,
+    "icon": "✂️",
+    "description": "Edición de video y herramientas creativas."
+  },
+  {
+    "id": 20,
+    "name": "Filmora",
+    "category": "Aplicaciones",
+    "price": null,
+    "icon": "🎞️",
+    "description": "Edición de video."
+  },
+  {
+    "id": 21,
+    "name": "Microsoft Office",
+    "category": "Aplicaciones",
+    "price": null,
+    "icon": "▦",
+    "description": "Herramientas de productividad."
+  },
+  {
+    "id": 22,
+    "name": "Google One",
+    "category": "Aplicaciones",
+    "price": null,
+    "icon": "☁️",
+    "description": "Almacenamiento y servicios Google."
+  },
+  {
+    "id": 23,
+    "name": "Duolingo",
+    "category": "Aplicaciones",
+    "price": null,
+    "icon": "🦉",
+    "description": "Aprendizaje de idiomas."
+  },
+  {
+    "id": 24,
+    "name": "ChatGPT Plus",
+    "category": "Inteligencia artificial",
+    "price": null,
+    "icon": "AI",
+    "description": "Herramientas de inteligencia artificial."
+  },
+  {
+    "id": 25,
+    "name": "Gemini Advanced",
+    "category": "Inteligencia artificial",
+    "price": null,
+    "icon": "✦",
+    "description": "Herramientas de inteligencia artificial."
+  },
+  {
+    "id": 26,
+    "name": "Claude Pro",
+    "category": "Inteligencia artificial",
+    "price": null,
+    "icon": "C",
+    "description": "Asistente de inteligencia artificial."
+  },
+  {
+    "id": 27,
+    "name": "Microsoft Copilot",
+    "category": "Inteligencia artificial",
+    "price": null,
+    "icon": "✧",
+    "description": "Asistente de inteligencia artificial."
+  },
+  {
+    "id": 28,
+    "name": "Perplexity Pro",
+    "category": "Inteligencia artificial",
+    "price": null,
+    "icon": "◉",
+    "description": "Búsqueda y asistencia con IA."
+  },
+  {
+    "id": 29,
+    "name": "Roblox / Robux",
+    "category": "Gaming",
+    "price": null,
+    "icon": "🟩",
+    "description": "Robux, gift cards, cuentas y opciones disponibles."
+  },
+  {
+    "id": 30,
+    "name": "Free Fire",
+    "category": "Gaming",
+    "price": null,
+    "icon": "🔥",
+    "description": "Diamantes, pases, skins y cuentas."
+  },
+  {
+    "id": 31,
+    "name": "Mobile Legends",
+    "category": "Gaming",
+    "price": null,
+    "icon": "💎",
+    "description": "Diamantes, skins, pases y cuentas."
+  },
+  {
+    "id": 32,
+    "name": "Xbox",
+    "category": "Gaming",
+    "price": null,
+    "icon": "X",
+    "description": "Game Pass, juegos, puntos y cuentas."
+  },
+  {
+    "id": 33,
+    "name": "PlayStation",
+    "category": "Gaming",
+    "price": null,
+    "icon": "PS",
+    "description": "PS Plus, juegos, tarjetas y cuentas."
+  },
+  {
+    "id": 34,
+    "name": "Nintendo",
+    "category": "Gaming",
+    "price": null,
+    "icon": "N",
+    "description": "E-Shop, juegos, Nintendo Online y cuentas."
+  },
+  {
+    "id": 35,
+    "name": "Valorant",
+    "category": "Gaming",
+    "price": null,
+    "icon": "V",
+    "description": "VP, skins, pases y cuentas."
+  },
+  {
+    "id": 36,
+    "name": "Blood Strike",
+    "category": "Gaming",
+    "price": null,
+    "icon": "⚡",
+    "description": "Diamantes, skins, pases y cuentas."
+  },
+  {
+    "id": 37,
+    "name": "League of Legends",
+    "category": "Gaming",
+    "price": null,
+    "icon": "LoL",
+    "description": "RP, skins, pases y cuentas."
+  },
+  {
+    "id": 38,
+    "name": "Apex Legends",
+    "category": "Gaming",
+    "price": null,
+    "icon": "A",
+    "description": "Monedas, pases, skins y cuentas."
+  },
+  {
+    "id": 39,
+    "name": "Fortnite",
+    "category": "Gaming",
+    "price": null,
+    "icon": "FN",
+    "description": "PaVos, pases, skins y cuentas."
+  },
+  {
+    "id": 40,
+    "name": "Minecraft",
+    "category": "Gaming",
+    "price": null,
+    "icon": "⛏",
+    "description": "Minecoins, cuentas, skins y servidores."
+  },
+  {
+    "id": 41,
+    "name": "Juegos clásicos",
+    "category": "Gaming",
+    "price": null,
+    "icon": "🕹️",
+    "description": "Mario, Zelda, Pokémon y más."
+  },
+  {
+    "id": 42,
+    "name": "Juegos indie",
+    "category": "Gaming",
+    "price": null,
+    "icon": "🌙",
+    "description": "Hollow Knight, Stardew Valley y más."
+  },
+  {
+    "id": 43,
+    "name": "Nuevos lanzamientos",
+    "category": "Gaming",
+    "price": null,
+    "icon": "🚀",
+    "description": "Preventas, ediciones, DLC y novedades."
+  },
+  {
+    "id": 44,
+    "name": "Cuentas completas",
+    "category": "Cuentas",
+    "price": null,
+    "icon": "🔐",
+    "description": "Consulta catálogo, condiciones y disponibilidad."
+  },
+  {
+    "id": 45,
+    "name": "Perfiles digitales",
+    "category": "Perfiles",
+    "price": null,
+    "icon": "👤",
+    "description": "Consulta plataforma, duración y disponibilidad."
+  },
+  {
+    "id": 46,
+    "name": "Tecnología y accesorios",
+    "category": "Tecnología",
+    "price": null,
+    "icon": "🎧",
+    "description": "Audífonos, relojes, luces, micrófonos y más."
+  }
+]

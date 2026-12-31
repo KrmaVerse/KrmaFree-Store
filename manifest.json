@@ -1,0 +1,9 @@
+{
+  "name": "KRMA VERSO STORE",
+  "short_name": "KRMA VERSO",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080817",
+  "theme_color": "#080817",
+  "icons": []
+}

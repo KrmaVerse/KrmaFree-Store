@@ -1,9 +1,8 @@
-
 (() => {
   "use strict";
 
   const CFG = window.KRMA_CONFIG || {};
-  const API = (CFG.API_BASE || "https://krmafree-verso-store.onrender.com").replace(/\/$/, "");
+  const API = (CFG.API_BASE || "https://krmaverso-store.onrender.com").replace(/\/$/, "");
   const WOMPI = CFG.WOMPI_URL || "";
   const WA = "https://wa.me/" + (CFG.WHATSAPP_NUMBER || "573215201208") + "?text=";
 
@@ -199,27 +198,51 @@
       if ($("firstPurchase")) $("firstPurchase").textContent = profile.first_purchase_available
         ? "Aún no registras una compra pagada. Comparte tu enlace y gana $3.000 por cada amigo que complete su primera compra."
         : "Tu primera compra ya fue confirmada. Consulta los cupones que tengas disponibles.";
+
       if ($("myCoupons")) {
         const coupons = Array.isArray(profile.coupons) ? profile.coupons : [];
         $("myCoupons").innerHTML = "";
-        if (!coupons.length) $("myCoupons").textContent = "Aún no tienes cupones. Cuando un amigo referido complete su primera compra, recibirás tu bono de $3.000.";
-        else coupons.forEach(coupon => {
-          const item = document.createElement("div"); item.className = "coupon";
-          const title = document.createElement("strong"); title.textContent = coupon.code + " · " + money(coupon.amount);
-          const detail = document.createElement("p"); detail.textContent = "Estado: " + coupon.status.toUpperCase() + " · Vence: " + new Date(coupon.expires_at).toLocaleDateString("es-CO");
-          item.append(title, detail); $("myCoupons").appendChild(item);
-        });
+
+        if (!coupons.length) {
+          $("myCoupons").textContent = "Aún no tienes cupones. Cuando un amigo referido complete su primera compra, recibirás tu bono de $3.000.";
+        } else {
+          coupons.forEach(coupon => {
+            const item = document.createElement("div");
+            item.className = "coupon";
+
+            const title = document.createElement("strong");
+            title.textContent = coupon.code + " · " + money(coupon.amount);
+
+            const detail = document.createElement("p");
+            detail.textContent = "Estado: " + coupon.status.toUpperCase() + " · Vence: " + new Date(coupon.expires_at).toLocaleDateString("es-CO");
+
+            item.append(title, detail);
+            $("myCoupons").appendChild(item);
+          });
+        }
       }
 
       await loadOrders();
+
       const nextPage = new URLSearchParams(location.search).get("return");
-      if (nextPage && !nextPage.includes("://")) { location.href = nextPage; return; }
+      if (nextPage && !nextPage.includes("://")) {
+        location.href = nextPage;
+        return;
+      }
 
     } catch (error) {
-      token = "";
-      localStorage.removeItem("krma_token");
+      // Solo borrar la sesión si el servidor confirma que el token no es válido.
+      // Errores de conexión o de base de datos no deben borrar la sesión del usuario.
+
+      const message = String(error?.message || "");
+
+      if (/401|sesión inválida|token de autenticación|usuario no encontrado/i.test(message)) {
+        token = "";
+        localStorage.removeItem("krma_token");
+      }
+
       showLoggedOut();
-      showError("Tu sesión no está activa. Inicia sesión nuevamente.");
+      showError("No se pudo validar tu sesión: " + (message || "Error desconocido. Comprueba el servidor de KRMA VERSO."));
     }
   }
 
@@ -286,6 +309,7 @@
 
   function brandFor(product) {
     const text = normalize(productName(product) + " " + (product.category || ""));
+
     const brands = [
       [/netflix/, "netflix", "E50914", "🎬"],
       [/spotify/, "spotify", "1DB954", "🎵"],
@@ -310,6 +334,7 @@
       [/steam/, "steam", "171A21", "🕹️"],
       [/free fire/, "garena", "E53935", "🔥"]
     ];
+
     return brands.find(item => item[0].test(text)) || null;
   }
 
@@ -348,10 +373,13 @@
 
     // La categoría guardada en el catálogo tiene prioridad.
     // Así, una "pantalla" de Suscripciones no termina mezclada en Perfiles.
+
     const categoryOf = product => normalize(product.category || product.categoria || "");
     const nameOf = product => normalize(productName(product));
+
     const knownCategory = category => {
       if (!category) return "";
+
       if (/perfil|profile/.test(category)) return "profiles";
       if (/cuenta|account/.test(category)) return "accounts";
       if (/suscrip|subscription/.test(category)) return "subscriptions";
@@ -359,6 +387,7 @@
       if (/aplicacion|software|productividad|educacion|education/.test(category)) return "applications";
       if (/juego|videojuego|gaming|^games?$/.test(category)) return "games";
       if (/tecnologia|technology|accesorios|celulares/.test(category)) return "technology";
+
       return "";
     };
 
@@ -366,6 +395,7 @@
       const category = categoryOf(product);
       const name = nameOf(product);
       const description = normalize(productDescription(product));
+
       return /inteligencia.?artificial|^ia$|^ai$/.test(category) ||
         /chatgpt|openai|gemini|google ai|claude|midjourney|copilot|perplexity|deepseek|character ai|leonardo ai|runway|elevenlabs|notion ai|mistral ai|grok|suno ai/.test(name) ||
         /inteligencia artificial|asistente ia|modelo de lenguaje|generador de imagenes con ia/.test(description);
@@ -373,43 +403,69 @@
 
     // KRMAVERSO: las plataformas digitales comerciales se muestran en Perfiles.
     // Aplicaciones se reserva para software/herramientas de PC; Cuentas solo para cuentas completas.
+
     const isCompleteAccountProduct = product => {
       const category = categoryOf(product);
       const explicit = knownCategory(category);
+
       if (explicit) return explicit === "accounts";
+
       return /cuenta completa|cuenta full|cuenta-entera|full account|account complete/.test(nameOf(product));
     };
 
     const isApplicationProduct = product => {
       const category = categoryOf(product);
       const explicit = knownCategory(category);
+
       if (explicit) return explicit === "applications";
+
       const name = nameOf(product);
       const description = normalize(productDescription(product));
+
       return /software pc|aplicacion pc|programa pc|herramienta pc|pc bajos recursos|bajos recursos|low.?end|optimizado para pc|portable|launcher|obs studio|qbittorrent|loquendo|filmora|capcut/.test(name + " " + description);
     };
 
     const isGameProduct = product => {
       const category = categoryOf(product);
       const explicit = knownCategory(category);
+
       if (explicit) return explicit === "games";
+
       return /steam|xbox|playstation|gta|fc 26|minecraft|videojuego|recarga para juegos/.test(nameOf(product));
     };
 
     const isTechnologyProduct = product => {
       const category = categoryOf(product);
       const explicit = knownCategory(category);
+
       if (explicit) return explicit === "technology";
+
       return /celulares nuevos|accesorios tecnologicos|accesorios para celular/.test(nameOf(product));
+    };
+
+    // Suscripciones: conserva los productos etiquetados expresamente como tales.
+    // Los servicios digitales sin una categoría específica siguen apareciendo en Perfiles.
+
+    const isSubscriptionProduct = product => {
+      const category = categoryOf(product);
+      const explicit = knownCategory(category);
+
+      if (explicit) return explicit === "subscriptions";
+
+      return /suscrip|subscription/.test(category);
     };
 
     const isProfileProduct = product => {
       const category = categoryOf(product);
       const explicit = knownCategory(category);
+
       if (explicit === "accounts" || explicit === "applications" || explicit === "games" || explicit === "technology") return false;
+
       if (isCompleteAccountProduct(product) || isApplicationProduct(product) || isGameProduct(product) || isTechnologyProduct(product)) return false;
+
       // Plataformas de streaming, música, IA y servicios digitales: todos van aquí,
       // incluso si en la base están etiquetados como suscripción o Digital.
+
       return true;
     };
 
@@ -421,6 +477,7 @@
       if (page === "inteligencia-artificial") return isAIProduct(product);
       if (page === "juegos") return isGameProduct(product);
       if (page === "tecnologia") return isTechnologyProduct(product);
+
       return true;
     };
 
@@ -430,6 +487,7 @@
         productDescription(product) + " " +
         (product.category || product.categoria || "")
       );
+
       return matchesPage(product) && (!search || text.includes(search));
     });
 
@@ -448,33 +506,57 @@
 
       const icon = document.createElement("div");
       icon.className = "product-icon";
+
       const brand = brandFor(product);
+
       if (brand) {
         icon.classList.add("brand-icon");
         icon.style.setProperty("--brand-color", "#" + brand[2]);
+
         const logo = document.createElement("span");
         logo.className = "product-logo product-wordmark";
         logo.setAttribute("aria-label", brand[1] + " logo");
+
         logo.textContent = ({
-          netflix: "N", spotify: "≋", disneyplus: "D+", hbo: "MAX",
-          youtube: "▶", canva: "Canva", openai: "AI", googlegemini: "✦",
-          claude: "C", primevideo: "prime", paramountplus: "P+",
-          crunchyroll: "CR", capcut: "剪", filmora: "F", deezer: "≋",
-          duolingo: "Duo", tiktok: "♪", twitch: "T", xbox: "X",
-          playstation: "PS", steam: "STEAM", garena: "FF"
+          netflix: "N",
+          spotify: "≋",
+          disneyplus: "D+",
+          hbo: "MAX",
+          youtube: "▶",
+          canva: "Canva",
+          openai: "AI",
+          googlegemini: "✦",
+          claude: "C",
+          primevideo: "prime",
+          paramountplus: "P+",
+          crunchyroll: "CR",
+          capcut: "剪",
+          filmora: "F",
+          deezer: "≋",
+          duolingo: "Duo",
+          tiktok: "♪",
+          twitch: "T",
+          xbox: "X",
+          playstation: "PS",
+          steam: "STEAM",
+          garena: "FF"
         })[brand[1]] || brand[1].slice(0, 2).toUpperCase();
+
         icon.appendChild(logo);
+
       } else {
         icon.textContent = iconFor(product);
       }
 
       const titleBox = document.createElement("div");
+
       const tag = document.createElement("span");
       tag.className = "product-tag";
       tag.textContent = product.category || product.categoria || "Producto digital";
 
       const title = document.createElement("h3");
       title.textContent = productName(product);
+
       titleBox.append(tag, title);
       head.append(icon, titleBox);
 
@@ -502,6 +584,7 @@
 
       actions.append(buy, pay);
       card.append(head, description, price, actions);
+
       grid.appendChild(card);
     });
 
@@ -528,6 +611,7 @@
         WA + encodeURIComponent("Hola KRMA VERSO. Quiero consultar el precio de: " + productName(product)),
         "_blank"
       );
+
       return;
     }
 
@@ -673,12 +757,19 @@
     if ($("refreshProfileBtn")) {
       $("refreshProfileBtn").addEventListener("click", loadProfile);
     }
+
     if ($("copyReferralBtn")) {
       $("copyReferralBtn").addEventListener("click", async () => {
         const link = $("copyReferralBtn").dataset.link || "";
+
         if (!link) return showError("No se pudo generar tu enlace de referido.");
-        try { await navigator.clipboard.writeText(link); showMessage("Enlace de referido copiado. ¡Compártelo con tus amigos!"); }
-        catch (_) { window.prompt("Copia tu enlace de referido:", link); }
+
+        try {
+          await navigator.clipboard.writeText(link);
+          showMessage("Enlace de referido copiado. ¡Compártelo con tus amigos!");
+        } catch (_) {
+          window.prompt("Copia tu enlace de referido:", link);
+        }
       });
     }
 
@@ -695,6 +786,7 @@
         if ($("adminPanel")) $("adminPanel").classList.add("hidden");
         if ($("adminSecret")) $("adminSecret").value = "";
         if ($("adminOrders")) $("adminOrders").innerHTML = "";
+
         adminSecret = "";
       });
     }
@@ -713,10 +805,16 @@
 
   async function init() {
     bind();
+
     const currentPage = location.pathname.split("/").pop() || "index.html";
+
     document.querySelectorAll(".nav-links a").forEach(link => {
       const target = (link.getAttribute("href") || "").split("#")[0].split("/").pop();
-      if (target === currentPage) { link.classList.add("active"); link.setAttribute("aria-current", "page"); }
+
+      if (target === currentPage) {
+        link.classList.add("active");
+        link.setAttribute("aria-current", "page");
+      }
     });
 
     if ($("products")) {

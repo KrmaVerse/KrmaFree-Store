@@ -70,36 +70,6 @@ footer{text-align:center;color:var(--muted);padding:25px;border-top:1px solid #2
 <p class="intro">Explora nuestras plataformas, aplicaciones, herramientas digitales, videojuegos y productos tecnológicos. Precios al por menor en pesos colombianos (COP). Selecciona un producto para comprar o consultar. ¡Regístrate y recibe beneficios exclusivos!</p>
 </section>
 
-<section class="account" id="cuenta">
-<h2>👤 MI CUENTA KRMAVERSO</h2>
-<p class="intro">Regístrate o inicia sesión para consultar tus descuentos, pedidos y código de referido.</p>
-<div id="authPanel"><div class="account-grid">
-<div class="account-box"><h3>✨ Crear cuenta</h3>
-<label for="regName">Nombre</label><input id="regName" type="text" placeholder="Tu nombre" autocomplete="name">
-<label for="regEmail">Correo electrónico</label><input id="regEmail" type="email" placeholder="correo@ejemplo.com" autocomplete="email">
-<label for="regPassword">Contraseña (mínimo 10 caracteres)</label><input id="regPassword" type="password" placeholder="Crea una contraseña" autocomplete="new-password">
-<label><input id="acceptPolicy" type="checkbox"> Acepto el tratamiento de mis datos personales y la política de privacidad.</label>
-<button id="registerBtn">REGISTRARME</button></div>
-<div class="account-box"><h3>🔐 Iniciar sesión</h3>
-<label for="loginEmail">Correo electrónico</label><input id="loginEmail" type="email" placeholder="Tu correo" autocomplete="email">
-<label for="loginPassword">Contraseña</label><input id="loginPassword" type="password" placeholder="Tu contraseña" autocomplete="current-password">
-<button id="loginBtn">INICIAR SESIÓN</button></div>
-</div></div>
-
-<div id="profilePanel" class="hidden">
-<div class="account-box"><p class="account-status">✅ Sesión iniciada</p>
-<h3>¡Hola, <span id="profileName">cliente</span>!</h3><p class="muted" id="profileEmail"></p>
-<div class="account-grid">
-<div class="account-box"><small>BENEFICIO DE PRIMERA COMPRA</small><h3 id="firstPurchase">Consultando...</h3><p class="muted">El descuento se calcula automáticamente al crear tu pedido.</p></div>
-<div class="account-box"><small>TU CÓDIGO DE REFERIDO</small><h3 id="referralCode">Cargando...</h3><button id="copyReferralBtn">COPIAR MI ENLACE</button></div>
-</div></div>
-<div class="account-box"><h3>🎁 Mis cupones de descuento</h3><div id="myCoupons">Cargando tus cupones...</div></div>
-<div class="account-box"><h3>🧾 Mis pedidos</h3><div id="myOrders">Cargando pedidos...</div></div>
-<div class="account-box"><h3>🤝 Invita a tus amigos</h3><p class="intro">Comparte tu enlace. Cuando un amigo se registre con tu código y confirme su primera compra, tú y tu amigo recibirán un cupón de $3.000, válido durante 90 días.</p></div>
-<button class="secondary" id="refreshProfileBtn">ACTUALIZAR MI CUENTA</button>
-<button class="secondary" id="showAdminBtn" type="button">ADMINISTRACIÓN</button>
-<button class="danger" id="logoutBtn">CERRAR SESIÓN</button>
-</div>
 
 <div id="adminPanel" class="account-box hidden">
 <h3>🛠️ ADMINISTRACIÓN KRMAVERSO</h3>

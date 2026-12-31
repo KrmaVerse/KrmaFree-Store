@@ -274,25 +274,38 @@ def startup():
         connection.execute(text("ALTER TABLE orders ADD COLUMN IF NOT EXISTS wholesale_total FLOAT"))
         connection.execute(text("ALTER TABLE orders ADD COLUMN IF NOT EXISTS reseller_profit FLOAT"))
         connection.execute(text("CREATE INDEX IF NOT EXISTS ix_orders_reseller_id ON orders (reseller_id)"))
-        # Precios públicos corregidos según confirmación del propietario.
-        connection.execute(text("UPDATE products SET name = 'Netflix — Perfil (25 días)', price = 12500 WHERE name = 'Netflix — Perfil (33 días)'"))
-        connection.execute(text("UPDATE products SET price = 14000 WHERE name = 'Netflix — Plan/perfil (33 días)'"))
-        connection.execute(text("UPDATE products SET price = 16000 WHERE name = 'ChatGPT Plus'"))
 
-    # Recuperar el catálogo histórico una sola vez, solo si la tabla está vacía.
+    # Sincronizar el catálogo publicado en catalog_seed.json.
+    # Actualiza por nombre exacto los productos existentes y agrega los nuevos,
+    # sin borrar productos adicionales que puedan existir en la base de datos.
     db = SessionLocal()
     try:
-        if db.query(Product).count() == 0:
-            catalog_path = Path(__file__).with_name("catalog_seed.json")
-            if catalog_path.exists():
-                with catalog_path.open("r", encoding="utf-8") as file:
-                    catalog_items = json.load(file)
-                for item in catalog_items:
+        catalog_path = Path(__file__).with_name("catalog_seed.json")
+        if catalog_path.exists():
+            with catalog_path.open("r", encoding="utf-8") as file:
+                catalog_items = json.load(file)
+
+            created = 0
+            updated = 0
+            for item in catalog_items:
+                product = db.query(Product).filter(Product.name == item["name"]).first()
+                if product is None:
                     db.add(Product(**item))
-                db.commit()
-                print(f"Catálogo KRMA VERSO cargado: {len(catalog_items)} productos.")
-            else:
-                print("No se encontró catalog_seed.json; catálogo sin precargar.")
+                    created += 1
+                else:
+                    product.description = item.get("description", "")
+                    product.category = item.get("category", "Digital")
+                    product.price = item.get("price")
+                    product.image = item.get("image", "")
+                    product.active = item.get("active", True)
+                    updated += 1
+            db.commit()
+            print(
+                f"Catálogo KRMA VERSO sincronizado: "
+                f"{created} nuevos, {updated} actualizados."
+            )
+        else:
+            print("No se encontró catalog_seed.json; catálogo sin sincronizar.")
     finally:
         db.close()
 

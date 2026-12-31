@@ -1,71 +1,22 @@
 
-/* CONFIGURACIÓN GENERAL DE KRMAVERSO STORE */
+(() => {
+  "use strict";
 
-window.KRMA_CONFIG = {
-    API_BASE: "https://krmafree-verso-store.onrender.com",
+  // =====================================
+  // KRMA VERSO STORE - CONFIGURACIÓN
+  // =====================================
 
+  window.KRMA_CONFIG = {
+
+    // Backend principal de Render
+    API_BASE: "https://krmaverso-store.onrender.com",
+
+    // Pasarela oficial de pagos Wompi
     WOMPI_URL: "https://checkout.wompi.co/l/VPOS_P4mjTE",
 
-    WHATSAPP_NUMBER: "573215201208",
+    // Contacto de WhatsApp
+    WHATSAPP_NUMBER: "573215201208"
 
-    TELEGRAM: "@KrmaVerso",
+  };
 
-    /*
-     * CLASIFICACIÓN DEL CATÁLOGO
-     * Permite organizar los productos por categoría,
-     * nombre o identificador.
-     */
-
-    PRODUCT_RULES: {
-        completeAccounts: [
-            "cuenta completa",
-            "cuenta-entera",
-            "cuenta-full",
-            "full account",
-            "cuenta individual"
-        ],
-
-        profiles: [
-            "perfil",
-            "profile",
-            "pantalla",
-            "usuario individual"
-        ],
-
-        subscriptions: [
-            "suscripcion",
-            "suscripción",
-            "plan",
-            "mensualidad",
-            "premium",
-            "estandar",
-            "estándar",
-            "normal"
-        ],
-
-        applications: [
-            "canva",
-            "capcut",
-            "filmora",
-            "office",
-            "google one",
-            "google-one",
-            "duolingo",
-            "chatgpt",
-            "gemini",
-            "productividad"
-        ],
-
-        games: [
-            "steam",
-            "xbox",
-            "playstation",
-            "gta",
-            "fc-",
-            "minecraft",
-            "juego",
-            "recarga",
-            "videojuego"
-        ]
-    }
-};
+})();
